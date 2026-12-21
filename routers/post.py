@@ -12,6 +12,10 @@ def find_post(post_id: int):
     return post_table.get(post_id)
 
 # Endpoints
+@router.get("/", status_code=200)
+async def health_check():
+    return {"message": "Hello, World!"}
+
 @router.get("/posts", response_model=list[UserPost])
 async def get_all_posts():
     return list(post_table.values())

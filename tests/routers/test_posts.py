@@ -12,6 +12,13 @@ async def created_post(async_client: AsyncClient):
 
 # Unit Tests
 @pytest.mark.anyio
+async def test_root_returns_hello_world(async_client: AsyncClient):
+    response = await async_client.get("/")
+
+    assert response.status_code == 200
+    assert response.json() == {"message": "Hello, World!"}
+
+@pytest.mark.anyio
 async def test_create_post(async_client: AsyncClient):
     body = "Test post"
 
