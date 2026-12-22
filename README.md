@@ -91,10 +91,13 @@ is at <http://127.0.0.1:8000/docs>, with an alternative at
 | `GET` | `/post/{post_id}` | Get a post and its comments |
 
 Example request to create a post:
+```
+http://localhost:8000/post
+```
 
 ```json
 {
-  "body": "Hello, world!"
+  "body": "This is my first post"
 }
 ```
 
