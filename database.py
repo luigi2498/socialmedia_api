@@ -20,7 +20,7 @@ comment_table = sqlalchemy.Table(
 )
 
 engine = sqlalchemy.create_engine(
-    config.DATABAE_URL, connect_args={"check_same_thread": False}
+    config.DATABASE_URL, connect_args={"check_same_thread": False}
 )
 
 metadata.create_all(engine)

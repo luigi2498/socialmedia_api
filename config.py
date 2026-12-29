@@ -1,12 +1,13 @@
 from typing import Optional
 from functools import lru_cache
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
 
 class BaseConfig(BaseSettings):
     ENV_STATE: Optional[str] = None
 
     class Config:
         env_file: str = ".env"
+        extra = "ignore"
 
 class GlobalConfig(BaseConfig):
     DATABASE_URL: Optional[str] = None
@@ -21,8 +22,8 @@ class ProdConfig(GlobalConfig):
         env_prefix: str = "PROD_"
 
 class TestConfig(GlobalConfig):
-    DATABASE_URL = "sqlite:///test.db"
-    DB_FORCE_ROLL_BACK = True
+    DATABASE_URL: Optional[str] = "sqlite:///test.db"
+    DB_FORCE_ROLL_BACK: bool = True
     
     class Config:
         env_prefix: str = "TEST_"
